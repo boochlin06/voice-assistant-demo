@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/txtHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="70dp"
+        android:text="@string/tts_enter_text_hint"
+        android:textColor="#999999"
+        app:layout_constraintBottom_toTopOf="@id/edtInputText"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/edtInputText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="40dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="40dp"
+        android:gravity="center"
+        android:hint="@string/tts_enter_text"
+        app:layout_constraintBottom_toTopOf="@id/cardConfig"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtHint" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardConfig"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginLeft="40dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginRight="40dp"
+        android:layout_marginBottom="8dp"
+        app:cardBackgroundColor="#f8f8f8"
+        app:cardElevation="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/btnTts"
+        app:layout_constraintCircleRadius="10dp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edtInputText">
+
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/txtVolume"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:text="@string/tts_volume"
+        app:layout_constraintBottom_toTopOf="@id/seekVolume"
+        app:layout_constraintLeft_toLeftOf="@id/cardConfig"
+        app:layout_constraintRight_toRightOf="@id/cardConfig"
+        app:layout_constraintTop_toTopOf="@id/cardConfig"
+        app:layout_constraintVertical_chainStyle="spread" />
+
+    <SeekBar
+        android:id="@+id/seekVolume"
+        style="@android:style/Widget.Holo.SeekBar"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:max="100"
+        android:progress="50"
+        app:layout_constraintBottom_toTopOf="@id/txtSpeed"
+        app:layout_constraintLeft_toLeftOf="@id/cardConfig"
+        app:layout_constraintRight_toRightOf="@id/cardConfig"
+        app:layout_constraintTop_toBottomOf="@+id/txtVolume" />
+
+    <TextView
+        android:id="@+id/txtSpeed"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/tts_speed"
+        app:layout_constraintBottom_toTopOf="@id/seekSpeed"
+        app:layout_constraintLeft_toLeftOf="@id/cardConfig"
+        app:layout_constraintRight_toRightOf="@id/cardConfig"
+        app:layout_constraintTop_toBottomOf="@+id/seekVolume" />
+
+    <SeekBar
+        android:id="@+id/seekSpeed"
+        style="@android:style/Widget.Holo.SeekBar"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:max="100"
+        android:progress="50"
+        app:layout_constraintBottom_toBottomOf="@id/cardConfig"
+        app:layout_constraintLeft_toLeftOf="@id/cardConfig"
+        app:layout_constraintRight_toRightOf="@id/cardConfig"
+        app:layout_constraintTop_toBottomOf="@+id/txtSpeed" />
+
+    <TextView
+        android:id="@+id/txtVolumeBig"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/tts_volume_big"
+        app:layout_constraintBottom_toBottomOf="@+id/seekVolume"
+        app:layout_constraintEnd_toEndOf="@+id/cardConfig"
+        app:layout_constraintStart_toEndOf="@+id/seekVolume"
+        app:layout_constraintTop_toTopOf="@+id/seekVolume" />
+
+    <TextView
+        android:id="@+id/txtVolumeSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/tts_volume_small"
+        app:layout_constraintBottom_toBottomOf="@+id/seekVolume"
+        app:layout_constraintEnd_toStartOf="@+id/seekVolume"
+        app:layout_constraintStart_toStartOf="@+id/cardConfig"
+        app:layout_constraintTop_toTopOf="@+id/seekVolume" />
+
+
+    <TextView
+        android:id="@+id/txtSpeedFast"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/tts_speed_fast"
+        app:layout_constraintBottom_toBottomOf="@+id/seekSpeed"
+        app:layout_constraintEnd_toEndOf="@+id/cardConfig"
+        app:layout_constraintStart_toEndOf="@+id/seekVolume"
+        app:layout_constraintTop_toTopOf="@+id/seekSpeed" />
+
+    <TextView
+        android:id="@+id/txtSpeedSlow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/tts_speed_slow"
+        app:layout_constraintBottom_toBottomOf="@+id/seekSpeed"
+        app:layout_constraintEnd_toStartOf="@+id/seekVolume"
+        app:layout_constraintStart_toStartOf="@+id/cardConfig"
+        app:layout_constraintTop_toTopOf="@+id/seekSpeed" />
+
+
+    <ImageView
+        android:id="@+id/imgLoading"
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:src="@drawable/ic_recording_background"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ProgressBar
+        android:id="@+id/progressLoading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminateTint="#49c0db"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btnTts"
+        android:layout_width="250dp"
+        android:layout_height="40dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="40dp"
+        android:background="@drawable/button_red"
+        android:text="@string/tts_voice_combine"
+        android:textColor="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
