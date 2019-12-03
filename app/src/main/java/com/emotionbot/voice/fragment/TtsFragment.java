@@ -2,8 +2,10 @@ package com.emotionbot.voice.fragment;
 
 import android.app.Dialog;
 import android.media.MediaPlayer;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.LocaleList;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -32,6 +34,7 @@ import com.google.common.io.Files;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Locale;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -155,10 +158,20 @@ public class TtsFragment extends Fragment {
 
     private void uploadTextToSpeech() {
         showLoadingView();
+        Locale locale;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            locale = LocaleList.getDefault().get(0);
+        } else {
+            locale = Locale.getDefault();
+        }
+
+        String language = locale.getLanguage() + "-" + locale.getCountry();
+
         float speed = SPEED_BASE + (Float.valueOf(seekSpeed.getProgress()) / Float.valueOf(seekSpeed.getMax()) * (SPEED_MAX - SPEED_BASE));
         float volume = VOLUME_BASE + (Float.valueOf(seekVolume.getProgress()) / Float.valueOf(seekVolume.getMax()) * (VOLUME_MAX - VOLUME_BASE));
-        Log.d(TAG, "Upload tts text:" + edtInputText.getText() + ",speed:" + speed + ",volume:" + volume);
-        RemoteTtsServiceApi.getInstance(Utility.getUid(getContext())).tts(edtInputText.getText().toString(), speed, volume, new TtsCallback());
+        Log.d(TAG, "Upload tts text:" + edtInputText.getText() + ",speed:" + speed + ",volume:" + volume + ",language:" + language);
+        RemoteTtsServiceApi.getInstance(Utility.getUid(getContext()))
+                .tts(edtInputText.getText().toString(), speed, volume,language , new TtsCallback());
     }
 
     private void playTts(File file) {

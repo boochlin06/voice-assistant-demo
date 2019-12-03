@@ -52,12 +52,11 @@ public class RemoteTtsServiceApi {
     }
 
     public synchronized void tts(String text,
-                                 float speed, float volume, Callback<ResponseBody> callback) {
-
+                                 float speed, float volume, String locale, Callback<ResponseBody> callback) {
         Call<ResponseBody> call = ttsService.tts(Uid
                 , speed
                 , volume
-                , "zh-tw"
+                , locale
                 , text);
         call.enqueue(callback);
     }

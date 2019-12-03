@@ -6,6 +6,7 @@ import com.emotionbot.voice.constant.NetworkContstants;
 import com.emotionbot.voice.network.VoiceServer;
 
 import java.io.File;
+import java.util.concurrent.TimeUnit;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -30,6 +31,9 @@ public class RemoteAsrHttpServiceApi {
         HttpLoggingInterceptor CUSTOM = new HttpLoggingInterceptor();
         CUSTOM.setLevel(HttpLoggingInterceptor.Level.BODY);
         final OkHttpClient okHttpClient = new OkHttpClient.Builder()
+                .connectTimeout(20, TimeUnit.SECONDS)
+                .writeTimeout(20, TimeUnit.SECONDS)
+                .readTimeout(20, TimeUnit.SECONDS)
                 .addInterceptor(CUSTOM)
                 .build();
         retrofit = new Retrofit.Builder().baseUrl(NetworkContstants.ADDRESS_ASR)
