@@ -32,7 +32,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:menu="@menu/bottom_nav_menu" />
 
-    <androidx.viewpager.widget.ViewPager
+    <com.emotionbot.voice.widget.NonSwipeableViewPager
         android:id="@+id/vpContent"
         android:layout_width="match_parent"
         android:layout_height="0dp"

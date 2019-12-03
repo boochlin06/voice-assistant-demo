@@ -25,6 +25,7 @@ import androidx.fragment.app.Fragment;
 
 import com.emotionbot.voice.R;
 import com.emotionbot.voice.Utility;
+import com.emotionbot.voice.activity.MainActivity;
 import com.emotionbot.voice.network.regonize.RemoteAsrWsServiceApi;
 import com.emotionbot.voice.widget.WaveView;
 
@@ -77,6 +78,11 @@ public class TranscriptFragment extends Fragment {
     private MediaPlayer mediaPlayer;
     private Dialog resultDialog;
     private static final String TAG = TranscriptFragment.class.getSimpleName();
+    private MainActivity.ViewPagerCallback viewPagerCallback;
+
+    public TranscriptFragment(MainActivity.ViewPagerCallback viewPagerCallback) {
+        this.viewPagerCallback = viewPagerCallback;
+    }
 
     @SuppressLint("MissingPermission")
     @Nullable
@@ -118,6 +124,7 @@ public class TranscriptFragment extends Fragment {
     private void stopRecord() {
         idealRecorder.stop();
         isRecording = false;
+        viewPagerCallback.unlock();
     }
 
     private void startRecord() {
@@ -132,6 +139,7 @@ public class TranscriptFragment extends Fragment {
         idealRecorder.setStatusListener(continueStatusListener);
         idealRecorder.start();
         isRecording = true;
+        viewPagerCallback.lock();
     }
 
     private void showResultView() {
@@ -157,6 +165,7 @@ public class TranscriptFragment extends Fragment {
         ConstraintLayout.LayoutParams params = new ConstraintLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         params.topMargin = (int) Utility.convertDpToPixel(40f, getActivity());
         resultDialog.setContentView(view, params);
+
         resultDialog.show();
     }
 
@@ -182,7 +191,6 @@ public class TranscriptFragment extends Fragment {
         viewLine.setVisibility(View.VISIBLE);
         txtContent.setVisibility(View.VISIBLE);
     }
-
 
     private class TranscriptListener extends WebSocketListener {
         @Override

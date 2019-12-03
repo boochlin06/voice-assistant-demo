@@ -1,0 +1,58 @@
+<resources>
+    <string name="app_name">Voice</string>
+    <string name="title_home">Prediction</string>
+    <string name="title_tts">TTS</string>
+    <string name="title_asr">ASR</string>
+    <string name="asr_record_hint_start">直接点按录音识别你声音的情绪，性别，文字</string>
+    <string name="asr_record_hint_stop">放手结束录音识别</string>
+    <string name="asr_record_recognizing">识别中</string>
+    <string name="asr_register">注册</string>
+    <string name="asr_register_hint">注册声音让机器人知道你是谁</string>
+    <string name="asr_record_result_intro">竹间智能科技是由前微软亚洲网际网路工程院副院长简仁贤先生所创办</string>
+    <string name="asr_record_result_male">男生</string>
+    <string name="asr_record_result_female">女生</string>
+    <string name="asr_record_result_unknown">陌生人</string>
+    <string name="asr_record_result_predict">机器预测</string>
+    <string name="asr_record_result_unknown_hint">注册声音可以让机器人知道你是谁唷</string>
+
+    <string name="register_start_hint">注册声音可以让机器预测你是谁</string>
+    <string name="register_back_list">返回注册页面</string>
+    <string name="register_voice_title">注册声音</string>
+    <string name="register_start">开始</string>
+    <string name="register_speaker_list">注册名单</string>
+    <string name="register_follow_sentence">请跟着文字说一遍\n按下开始录音，放手结束录音</string>
+
+    <string name="register_prediction">辨识中...</string>
+    <string name="register_record_retry">请再试一次</string>
+    <string name="register_record_complete_enter_name">录音完成，请输入腻称</string>
+    <string name="register_record_complete_empty_name">名子不可以为空白</string>
+    <string name="register_record_wave_length_not_enough">声音长度不足</string>
+    <string name="register_submit">送出</string>
+    <string name="register_success">注册成功</string>
+    <string name="register_fail">注册失败</string>
+    <string name="register_delete_sucess">刪除成功</string>
+    <string name="register_delete_fail">刪除失敗</string>
+
+
+    <string name="tts_voice_combine">语音合成</string>
+    <string name="tts_enter_text_hint">输入文字、调整音量和速度进行语音合成</string>
+    <string name="tts_enter_text">输入文字</string>
+    <string name="tts_volume">音量</string>
+    <string name="tts_volume_big">大</string>
+    <string name="tts_volume_small">小</string>
+    <string name="tts_speed">速度</string>
+    <string name="tts_speed_fast">快</string>
+    <string name="tts_speed_slow">慢</string>
+    <string name="tts_toast_no_text">合成文字为空</string>
+    <string name="tts_combing">合成中...</string>
+    <string name="tts_play_tts_hint">按下播放合成声音</string>
+
+    <string name="transcript_start_record_hint">点按开始进行录音，将声音转成笔记</string>
+    <string name="transcript_stop_record_hint">点按结束录音</string>
+    <string name="transcript_test_text">原始文字是人类用来纪录特定事物、简化图像而成的书写符号。文字在发展早期都是图划形式的，有些是以形表意，有些是以形表音，其中有表意文字，与语音无甚关系，中国文字便是从此渐次演变而成。有些中文字可以从表面、部首、字旁看到一些联系旁通的字义。而这些特色是拼音文字所没有的.........</string>
+
+    <string name="no_network">请开启网路</string>
+    <string name="save_file_failure">请开启网路</string>
+    <string name="analyze_failure">分析失败</string>
+
+</resources>

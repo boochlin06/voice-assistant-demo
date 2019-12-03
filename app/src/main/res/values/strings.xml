@@ -30,6 +30,8 @@
     <string name="register_submit">送出</string>
     <string name="register_success">註冊成功</string>
     <string name="register_fail">註冊失敗</string>
+    <string name="register_delete_sucess">刪除成功</string>
+    <string name="register_delete_fail">刪除失敗</string>
 
 
     <string name="tts_voice_combine">語音合成</string>

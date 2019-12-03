@@ -11,15 +11,34 @@ android {
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-    }
     compileOptions {
         targetCompatibility = "8"
         sourceCompatibility = "8"
+    }
+
+    signingConfigs {
+        release {
+            keyAlias 'emotibot201609'
+            keyPassword 'emotibot007'
+            storeFile file('../keys/emotibot201609.keystore')
+            storePassword 'emotibot007'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            android.applicationVariants.all { variant ->
+                renameReleaseAPK(variant, 'release')
+            }
+        }
+        debug {
+            android.applicationVariants.all { variant ->
+                renameDebugAPK(variant, 'debug')
+            }
+        }
+
     }
 }
 
@@ -35,11 +54,38 @@ dependencies {
     testImplementation 'junit:junit:4.12'
     androidTestImplementation 'androidx.test:runner:1.1.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.0'
-    implementation'com.github.ideastudios:IdealRecorder:2.0.4'
+    implementation 'com.github.ideastudios:IdealRecorder:2.0.4'
     implementation 'com.github.Jay-Goo:WaveLineView:v1.0.4'
     implementation 'com.yanzhenjie:permission:2.0.3'
     implementation 'com.squareup.retrofit2:retrofit:2.4.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.1.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:3.5.0'
     implementation "org.java-websocket:Java-WebSocket:1.4.0"
+}
+
+
+def renameReleaseAPK(variant, buildType) {
+    variant.outputs.each { output ->
+//        def formattedDate = new Date().format('yyyy_MM_dd_HH_mm')
+        def formattedDate = new Date().format('yyyy_MM_dd_HH')
+        def newName = output.outputFile.name
+        newName = newName.replace("app-", "Voice-")
+        newName = newName.replace("-release", "-" + "v" + android.defaultConfig.versionName + "-"
+                + formattedDate + "-"
+                + buildType)
+        output.outputFileName = new File("./../../apk", newName);
+    }
+}
+
+def renameDebugAPK(variant, buildType) {
+    variant.outputs.each { output ->
+//        def formattedDate = new Date().format('yyyy_MM_dd_HH_mm')
+        def formattedDate = new Date().format('yyyy_MM_dd_HH')
+        def newName = output.outputFile.name
+        newName = newName.replace("app-", "Voice-")
+        newName = newName.replace("-debug", "-" + "v" + android.defaultConfig.versionName + "-"
+                + formattedDate + "-"
+                + buildType)
+        output.outputFileName = new File("./../../apk", newName);
+    }
 }

@@ -82,6 +82,8 @@ public class TtsFragment extends Fragment {
     public static final float VOLUME_BASE = 0.1f;
     public static final float VOLUME_MAX = 2f;
 
+    Dialog resultDialog;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -210,11 +212,14 @@ public class TtsFragment extends Fragment {
 
 
     private void showPlayTTsView() {
-        Dialog dialog = new Dialog(getContext(), android.R.style.Theme_Translucent_NoTitleBar_Fullscreen);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.getWindow().getAttributes().windowAnimations = R.style.DialogAnimation;
+        if (resultDialog != null && resultDialog.isShowing()) {
+            return;
+        }
+        resultDialog = new Dialog(getContext(), android.R.style.Theme_Translucent_NoTitleBar_Fullscreen);
+        resultDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        resultDialog.getWindow().getAttributes().windowAnimations = R.style.DialogAnimation;
 
-        View view = dialog.getLayoutInflater().inflate(R.layout.dialog_tts_result, null);
+        View view = resultDialog.getLayoutInflater().inflate(R.layout.dialog_tts_result, null);
         TextView txtTtsResult = view.findViewById(R.id.txtTtsResult);
         txtTtsResult.setText(edtInputText.getText());
         ImageButton btnBack = view.findViewById(R.id.btnBack);
@@ -223,7 +228,7 @@ public class TtsFragment extends Fragment {
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                dialog.dismiss();
+                resultDialog.dismiss();
             }
         });
         btnPlay.setOnClickListener(new View.OnClickListener() {
@@ -235,7 +240,7 @@ public class TtsFragment extends Fragment {
         ConstraintLayout.LayoutParams params = new ConstraintLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         params.topMargin = (int) Utility.convertDpToPixel(40f, getActivity());
 
-        dialog.setContentView(view, params);
-        dialog.show();
+        resultDialog.setContentView(view, params);
+        resultDialog.show();
     }
 }

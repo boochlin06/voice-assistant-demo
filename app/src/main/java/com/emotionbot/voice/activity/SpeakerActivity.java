@@ -139,13 +139,17 @@ public class SpeakerActivity extends AppCompatActivity {
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                 try {
                     Log.d(TAG, response.body().string());
+                    querySpeakers();
+                    Toast.makeText(getBaseContext(), R.string.register_delete_sucess, Toast.LENGTH_SHORT).show();
                 } catch (IOException e) {
+                    Toast.makeText(getBaseContext(), R.string.register_delete_fail, Toast.LENGTH_SHORT).show();
                     e.printStackTrace();
                 }
             }
 
             @Override
             public void onFailure(Call<ResponseBody> call, Throwable t) {
+                Toast.makeText(getBaseContext(), R.string.register_delete_fail, Toast.LENGTH_SHORT).show();
                 t.printStackTrace();
             }
         });
