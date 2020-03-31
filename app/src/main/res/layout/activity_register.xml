@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -29,10 +28,9 @@
 
     <TextView
         android:id="@+id/txtHint"
-        android:layout_width="wrap_content"
+        android:layout_width="300dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="35dp"
-        android:gravity="center_horizontal"
         android:text="@string/register_follow_sentence"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
@@ -58,10 +56,10 @@
         android:layout_marginTop="50dp"
         android:visibility="invisible"
         app:baselineColor="#ffffff"
-        app:waveColor="#58c5db"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtDescription" />
+        app:layout_constraintTop_toBottomOf="@id/txtDescription"
+        app:waveColor="#58c5db" />
 
     <ImageButton
         android:id="@+id/btnRecord"
@@ -95,18 +93,18 @@
         app:layout_constraintBottom_toTopOf="@id/edtName"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_goneMarginTop="30dp"
-        app:layout_constraintTop_toBottomOf="@id/imgUpdateResult" />
+        app:layout_constraintTop_toBottomOf="@id/imgUpdateResult"
+        app:layout_goneMarginTop="30dp" />
 
     <EditText
         android:id="@+id/edtName"
         android:layout_width="250dp"
         android:layout_height="46dp"
-        android:layout_marginRight="30dp"
         android:layout_marginLeft="30dp"
         android:layout_marginTop="8dp"
+        android:layout_marginRight="30dp"
         android:gravity="center_horizontal"
-        android:text="Emotibot"
+        android:text="85741"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
@@ -122,6 +120,7 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
     <Button
         android:id="@+id/btnRecordSubmit"
         android:layout_width="220dp"
@@ -134,6 +133,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent" />
+
     <Button
         android:id="@+id/btnResultBack"
         android:layout_width="220dp"

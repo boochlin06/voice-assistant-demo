@@ -196,6 +196,7 @@ public class TranscriptFragment extends Fragment {
         @Override
         public void onOpen(WebSocket webSocket, Response response) {
             mWebSocket = webSocket;
+            mWebSocket.send("SOS");
             super.onOpen(webSocket, response);
         }
 

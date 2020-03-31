@@ -10,10 +10,10 @@
         android:icon="@drawable/ic_tab_tts"
         android:title="@string/title_home" />
 
-    <item
-        android:id="@+id/navigation_tts"
-        android:icon="@drawable/ic_tab_transcript"
-        android:title="@string/title_tts" />
+<!--    <item-->
+<!--        android:id="@+id/navigation_tts"-->
+<!--        android:icon="@drawable/ic_tab_transcript"-->
+<!--        android:title="@string/title_tts" />-->
 
 
 </menu>

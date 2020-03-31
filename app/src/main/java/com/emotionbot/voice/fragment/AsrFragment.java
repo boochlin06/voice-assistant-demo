@@ -40,6 +40,8 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -70,10 +72,13 @@ public class AsrFragment extends Fragment {
     ProgressBar progressLoading;
     @BindView(R.id.root)
     ConstraintLayout root;
+    @BindView(R.id.edtRecordUser)
+    EditText edtRecordUser;
     private Unbinder unbinder;
     private IdealRecorder idealRecorder;
     private MediaPlayer mediaPlayer;
     private String resultGender, resultEmotion, resultAsr, resultPrediction;
+    private String predictionNumber;
 
     EditText edtGender;
     EditText edtEmotion;
@@ -126,7 +131,7 @@ public class AsrFragment extends Fragment {
     private void showRecordingView() {
         imgRecord.setImageResource(R.drawable.ic_record_pressed);
         imgMic.setImageResource(R.drawable.ic_recording_background);
-        txtRecordHint.setText(R.string.asr_record_hint_stop);
+        txtRecordHint.setText(R.string.asr_record_hint_reocording);
         waveView.setVisibility(View.VISIBLE);
         progressLoading.setVisibility(View.GONE);
         progressLoading.setIndeterminate(false);
@@ -209,11 +214,18 @@ public class AsrFragment extends Fragment {
     private String getASRtext(String input) {
         Log.d(TAG, "ASR success result:" + input);
         try {
+            predictionNumber = "";
             JSONObject jsonObject = new JSONObject(input);
             JSONObject result = jsonObject.getJSONObject("result");
             JSONArray trans_result = result.getJSONArray("hypotheses");
             JSONObject src = trans_result.getJSONObject(0);
             String text = src.getString("transcript");
+            Pattern p = Pattern.compile("\\d+");
+            Matcher m = p.matcher(text);
+            while (m.find()) {
+                predictionNumber = m.group();
+            }
+            Log.d(TAG, "asr number:" + predictionNumber + ",text:" + text);
             return text;
         } catch (JSONException e) {
             e.printStackTrace();
@@ -273,12 +285,16 @@ public class AsrFragment extends Fragment {
             RemoteAsrHttpServiceApi.getInstance(Utility.getUid(getContext())).regonize(file, new Callback<ResponseBody>() {
                 @Override
                 public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                    boolean isSuccess = false;
                     try {
                         resultAsr = getASRtext(response.body().string());
+                        isSuccess = true;
                     } catch (Exception e) {
                         resultAsr = getString(R.string.analyze_failure);
                         e.printStackTrace();
+                        isSuccess = false;
                     }
+                    Log.d(TAG, "prediction:" + txtAsrResult + ",success:" + isSuccess);
                     if (txtAsrResult != null) {
                         getActivity().runOnUiThread(new Runnable() {
                             @Override
@@ -286,6 +302,43 @@ public class AsrFragment extends Fragment {
                                 txtAsrResult.setText(resultAsr);
                             }
                         });
+                        if (isSuccess) {
+                            RemotePreditServiceApi.getInstance(Utility.getUid(getContext()))
+                                    .predict(predictionNumber, file, new Callback<ResponseBody>() {
+                                        @Override
+                                        public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                                            try {
+                                                resultPrediction = getPredictiontext(response.body().string());
+                                            } catch (IOException e) {
+                                                resultPrediction = getString(R.string.analyze_failure);
+                                                e.printStackTrace();
+                                            } catch (Exception e) {
+                                                resultPrediction = getString(R.string.analyze_failure);
+                                            }
+                                            if (edtPrediction != null) {
+                                                getActivity().runOnUiThread(new Runnable() {
+                                                    @Override
+                                                    public void run() {
+                                                        edtPrediction.setText(resultPrediction);
+                                                    }
+                                                });
+                                            }
+                                        }
+
+                                        @Override
+                                        public void onFailure(Call<ResponseBody> call, Throwable t) {
+                                            resultPrediction = getString(R.string.analyze_failure);
+                                            if (edtPrediction != null) {
+                                                getActivity().runOnUiThread(new Runnable() {
+                                                    @Override
+                                                    public void run() {
+                                                        edtPrediction.setText(t.getMessage());
+                                                    }
+                                                });
+                                            }
+                                        }
+                                    });
+                        }
                     }
                 }
 
@@ -303,113 +356,80 @@ public class AsrFragment extends Fragment {
                     }
                 }
             });
-            RemoteAsrHttpServiceApi.getInstance(Utility.getUid(getContext())).emotion(file, new Callback<ResponseBody>() {
-                @Override
-                public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
-                    try {
-                        resultEmotion = getEmotiontext(response.body().string());
-                    } catch (Exception e) {
-                        resultEmotion = getString(R.string.analyze_failure);
-                        e.printStackTrace();
-                    }
-                    if (edtEmotion != null) {
-                        getActivity().runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                edtEmotion.setText(resultEmotion);
-                            }
-                        });
-                    }
-                }
+//            RemoteAsrHttpServiceApi.getInstance(Utility.getUid(getContext())).emotion(file, new Callback<ResponseBody>() {
+//                @Override
+//                public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+//                    try {
+//                        resultEmotion = getEmotiontext(response.body().string());
+//                    } catch (Exception e) {
+//                        resultEmotion = getString(R.string.analyze_failure);
+//                        e.printStackTrace();
+//                    }
+//                    if (edtEmotion != null) {
+//                        getActivity().runOnUiThread(new Runnable() {
+//                            @Override
+//                            public void run() {
+//                                edtEmotion.setText(resultEmotion);
+//                            }
+//                        });
+//                    }
+//                }
+//
+//                @Override
+//                public void onFailure(Call<ResponseBody> call, Throwable t) {
+//                    resultEmotion = t.getMessage();
+//                    t.printStackTrace();
+//                    if (edtEmotion != null) {
+//                        getActivity().runOnUiThread(new Runnable() {
+//                            @Override
+//                            public void run() {
+//                                edtEmotion.setText(t.getMessage());
+//                            }
+//                        });
+//                    }
+//                }
+//            });
+//            RemoteAsrHttpServiceApi.getInstance(Utility.getUid(getContext())).gender(file, new Callback<ResponseBody>() {
+//                @Override
+//                public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+//                    try {
+//                        resultGender = getGendertext(response.body().string());
+//                    } catch (Exception e) {
+//                        e.printStackTrace();
+//                        resultGender = getString(R.string.analyze_failure);
+//                    }
+//                    if (edtGender != null) {
+//                        getActivity().runOnUiThread(new Runnable() {
+//                            @Override
+//                            public void run() {
+//                                edtGender.setText(resultGender);
+//                            }
+//                        });
+//                    }
+//                }
+//
+//                @Override
+//                public void onFailure(Call<ResponseBody> call, Throwable t) {
+//                    resultGender = t.getMessage();
+//                    if (edtGender != null) {
+//                        getActivity().runOnUiThread(new Runnable() {
+//                            @Override
+//                            public void run() {
+//                                edtGender.setText(t.getMessage());
+//                            }
+//                        });
+//                    }
+//                    t.printStackTrace();
+//                }
+//            });
 
-                @Override
-                public void onFailure(Call<ResponseBody> call, Throwable t) {
-                    resultEmotion = t.getMessage();
-                    t.printStackTrace();
-                    if (edtEmotion != null) {
-                        getActivity().runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                edtEmotion.setText(t.getMessage());
-                            }
-                        });
-                    }
-                }
-            });
-            RemoteAsrHttpServiceApi.getInstance(Utility.getUid(getContext())).gender(file, new Callback<ResponseBody>() {
-                @Override
-                public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
-                    try {
-                        resultGender = getGendertext(response.body().string());
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                        resultGender = getString(R.string.analyze_failure);
-                    }
-                    if (edtGender != null) {
-                        getActivity().runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                edtGender.setText(resultGender);
-                            }
-                        });
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<ResponseBody> call, Throwable t) {
-                    resultGender = t.getMessage();
-                    if (edtGender != null) {
-                        getActivity().runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                edtGender.setText(t.getMessage());
-                            }
-                        });
-                    }
-                    t.printStackTrace();
-                }
-            });
-            RemotePreditServiceApi.getInstance(Utility.getUid(getContext())).predict(file, new Callback<ResponseBody>() {
-                @Override
-                public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
-                    try {
-                        resultPrediction = getPredictiontext(response.body().string());
-                    } catch (IOException e) {
-                        resultPrediction = getString(R.string.analyze_failure);
-                        e.printStackTrace();
-                    } catch (Exception e) {
-                        resultPrediction = getString(R.string.analyze_failure);
-                    }
-                    if (edtPrediction != null) {
-                        getActivity().runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                edtPrediction.setText(resultPrediction);
-                            }
-                        });
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<ResponseBody> call, Throwable t) {
-                    resultPrediction = getString(R.string.analyze_failure);
-                    if (edtPrediction != null) {
-                        getActivity().runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                edtPrediction.setText(t.getMessage());
-                            }
-                        });
-                    }
-                }
-            });
             imgRecord.postDelayed(new Runnable() {
                 @Override
                 public void run() {
                     showNormalView();
                     showResultView();
                 }
-            }, 2000);
+            }, 100);
         }
 
         @Override
@@ -439,8 +459,14 @@ public class AsrFragment extends Fragment {
             JSONObject jsonObject = new JSONObject(input);
             JSONObject result = jsonObject.getJSONObject("result");
             String prediction = result.getString("spkrid");
-            Log.d(TAG, "Prediction return value:" + prediction);
-            return prediction;
+            Log.d(TAG, "spkrid:" + prediction);
+            if (prediction.equals("unkown")) {
+                return String.format(getString(R.string.asr_atuh_not_registered), predictionNumber);
+            } else if (prediction.equals("Not registered")) {
+                return getString(R.string.asr_atuh_unknow);
+            } else {
+                return String.format(getString(R.string.asr_atuh_result_success), prediction);
+            }
         } catch (JSONException e) {
             e.printStackTrace();
         }

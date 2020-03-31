@@ -1,58 +1,64 @@
 <resources>
     <string name="app_name">Voice</string>
+    <string name="poc_name_funbon">富邦</string>
     <string name="title_home">Prediction</string>
     <string name="title_tts">TTS</string>
     <string name="title_asr">ASR</string>
-    <string name="asr_record_hint_start">直接点按录音识别你声音的情绪，性别，文字</string>
-    <string name="asr_record_hint_stop">放手结束录音识别</string>
-    <string name="asr_record_recognizing">识别中</string>
-    <string name="asr_register">注册</string>
-    <string name="asr_register_hint">注册声音让机器人知道你是谁</string>
-    <string name="asr_record_result_intro">竹间智能科技是由前微软亚洲网际网路工程院副院长简仁贤先生所创办</string>
+    <string name="asr_record_hint_start">直接點按錄音識別你聲音的情緒，性別，文字</string>
+    <string name="asr_record_hint_stop">放手結束錄音識別</string>
+    <string name="asr_record_recognizing">識別中</string>
+    <string name="asr_register">註冊</string>
+    <string name="asr_register_hint">註冊聲音讓機器人知道你是誰</string>
+    <string name="asr_record_result_intro">竹間智能科技是由前微軟亞洲互聯網工程院副院長簡仁賢先生所創辦</string>
+    <string name="asr_record_hint_reocording">按下紅色鍵後請說：我的分機號是8XXXX，說完鬆手。</string>
     <string name="asr_record_result_male">男生</string>
     <string name="asr_record_result_female">女生</string>
     <string name="asr_record_result_unknown">陌生人</string>
-    <string name="asr_record_result_predict">机器预测</string>
-    <string name="asr_record_result_unknown_hint">注册声音可以让机器人知道你是谁唷</string>
+    <string name="asr_record_result_predict">機器預測</string>
+    <string name="asr_record_result_unknown_hint">註冊聲音可以讓機器人知道你是誰唷</string>
+    <string name="asr_atuh_recorder_hint">輸入驗證代號</string>
+    <string name="asr_atuh_result_success">歡迎 [%1$s] ，您好。</string>
+    <string name="asr_atuh_unknow">抱歉沒有聽清楚，您可以再說一次您的身份嗎？</string>
+    <string name="asr_atuh_not_registered">我想您應該不是 [%1$s]， 您可以告訴我真實身份？</string>
 
-    <string name="register_start_hint">注册声音可以让机器预测你是谁</string>
-    <string name="register_back_list">返回注册页面</string>
-    <string name="register_voice_title">注册声音</string>
-    <string name="register_start">开始</string>
-    <string name="register_speaker_list">注册名单</string>
-    <string name="register_follow_sentence">请跟着文字说一遍\n按下开始录音，放手结束录音</string>
+    <string name="register_start_hint">註冊聲音可以讓機器預測你是誰</string>
+    <string name="register_back_list">返回註冊頁面</string>
+    <string name="register_voice_title">註冊聲音</string>
+    <string name="register_start">開始</string>
+    <string name="register_speaker_list">註冊名單</string>
+    <string name="register_follow_sentence">請跟著文字說一遍\n按下開始錄音，放手結束錄音</string>
 
-    <string name="register_prediction">辨识中...</string>
-    <string name="register_record_retry">请再试一次</string>
-    <string name="register_record_complete_enter_name">录音完成，请输入腻称</string>
-    <string name="register_record_complete_empty_name">名子不可以为空白</string>
-    <string name="register_record_wave_length_not_enough">声音长度不足</string>
+    <string name="register_prediction">辨識中...</string>
+    <string name="register_record_retry">請再試一次</string>
+    <string name="register_record_complete_enter_name">錄音完成，請輸入膩稱</string>
+    <string name="register_record_complete_empty_name">名子不可以為空白</string>
+    <string name="register_record_wave_length_not_enough">聲音長度不足</string>
     <string name="register_submit">送出</string>
-    <string name="register_success">注册成功</string>
-    <string name="register_fail">注册失败</string>
+    <string name="register_success">註冊成功</string>
+    <string name="register_fail">註冊失敗</string>
     <string name="register_delete_sucess">刪除成功</string>
     <string name="register_delete_fail">刪除失敗</string>
 
 
-    <string name="tts_voice_combine">语音合成</string>
-    <string name="tts_enter_text_hint">输入文字、调整音量和速度进行语音合成</string>
-    <string name="tts_enter_text">输入文字</string>
+    <string name="tts_voice_combine">語音合成</string>
+    <string name="tts_enter_text_hint">輸入文字、調整音量和速度進行語音合成</string>
+    <string name="tts_enter_text">輸入文字</string>
     <string name="tts_volume">音量</string>
     <string name="tts_volume_big">大</string>
     <string name="tts_volume_small">小</string>
     <string name="tts_speed">速度</string>
     <string name="tts_speed_fast">快</string>
     <string name="tts_speed_slow">慢</string>
-    <string name="tts_toast_no_text">合成文字为空</string>
+    <string name="tts_toast_no_text">合成文字為空</string>
     <string name="tts_combing">合成中...</string>
-    <string name="tts_play_tts_hint">按下播放合成声音</string>
+    <string name="tts_play_tts_hint">按下播放合成聲音</string>
 
-    <string name="transcript_start_record_hint">点按开始进行录音，将声音转成笔记</string>
-    <string name="transcript_stop_record_hint">点按结束录音</string>
-    <string name="transcript_test_text">原始文字是人类用来纪录特定事物、简化图像而成的书写符号。文字在发展早期都是图划形式的，有些是以形表意，有些是以形表音，其中有表意文字，与语音无甚关系，中国文字便是从此渐次演变而成。有些中文字可以从表面、部首、字旁看到一些联系旁通的字义。而这些特色是拼音文字所没有的.........</string>
+    <string name="transcript_start_record_hint">點按開始進行錄音，將聲音轉成筆記</string>
+    <string name="transcript_stop_record_hint">點按結束錄音</string>
+    <string name="transcript_test_text">原始文字是人類用來紀錄特定事物、簡化圖像而成的書寫符號。文字在發展早期都是圖劃形式的，有些是以形表意，有些是以形表音，其中有表意文字，與語音無甚關系，中國文字便是從此漸次演變而成。有些中文字可以從錶面、部首、字旁看到一些聯系旁通的字義。而這些特色是拼音文字所沒有的.........</string>
 
-    <string name="no_network">请开启网路</string>
-    <string name="save_file_failure">请开启网路</string>
-    <string name="analyze_failure">分析失败</string>
+    <string name="no_network">請開啟網路</string>
+    <string name="save_file_failure">請開啟網路</string>
+    <string name="analyze_failure">分析失敗</string>
 
 </resources>

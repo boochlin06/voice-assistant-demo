@@ -1,7 +1,5 @@
 package com.emotionbot.voice.network;
 
-import com.emotionbot.voice.constant.NetworkContstants;
-
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 import okhttp3.ResponseBody;
@@ -16,7 +14,7 @@ public class VoiceServer {
 
     public interface AsrService {
         @Multipart
-        @POST("/client/dynamic/recognize")
+        @POST("/client/dynamic/recognize?digit-convert=3")
         Call<ResponseBody> recognize(
                 @Part MultipartBody.Part file
                 , @Part("description") RequestBody description);

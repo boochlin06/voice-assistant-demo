@@ -103,9 +103,9 @@ public class MainActivity extends AppCompatActivity {
                     case R.id.navigation_home:
                         vpContent.setCurrentItem(2);
                         return true;
-                    case R.id.navigation_tts:
-                        vpContent.setCurrentItem(1);
-                        return true;
+//                    case R.id.navigation_tts:
+//                        vpContent.setCurrentItem(1);
+//                        return true;
                     case R.id.navigation_asr:
                         vpContent.setCurrentItem(0);
                         return true;
@@ -137,18 +137,18 @@ public class MainActivity extends AppCompatActivity {
     private void setupViewPager(ViewPager viewPager) {
         adapter = new BottomAdapter(getSupportFragmentManager());
         adapter.addFragment(new AsrFragment());
-        adapter.addFragment(new TranscriptFragment(new ViewPagerCallback() {
-            @Override
-            public void lock() {
-                vpContent.lock();
-            }
-
-            @Override
-            public void unlock() {
-                vpContent.unlock();
-            }
-        }));
-        adapter.addFragment(new TtsFragment());
+//        adapter.addFragment(new TranscriptFragment(new ViewPagerCallback() {
+////            @Override
+////            public void lock() {
+////                vpContent.lock();
+////            }
+////
+////            @Override
+////            public void unlock() {
+////                vpContent.unlock();
+////            }
+////        }));
+//        adapter.addFragment(new TtsFragment());
         viewPager.setAdapter(adapter);
     }
 

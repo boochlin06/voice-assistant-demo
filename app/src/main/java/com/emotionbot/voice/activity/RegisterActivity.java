@@ -151,6 +151,8 @@ public class RegisterActivity extends AppCompatActivity {
         btnRecord.setBackgroundResource(R.drawable.ic_record_pressed);
         waveView.setVisibility(View.GONE);
         edtName.setVisibility(View.VISIBLE);
+        String defaultName = "8";
+        edtName.setText(defaultName);
         btnRecordSubmit.setVisibility(View.VISIBLE);
         imgUpdateResult.setVisibility(View.GONE);
         txtRecordComplete.setVisibility(View.GONE);

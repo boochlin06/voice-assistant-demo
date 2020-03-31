@@ -81,7 +81,7 @@ public class RemotePreditServiceApi {
         call.enqueue(callback);
     }
 
-    public synchronized void predict(File file, Callback<ResponseBody> callback) {
+    public synchronized void predict(String spkId, File file, Callback<ResponseBody> callback) {
         RequestBody requestFile =
                 RequestBody.create(MediaType.parse(
                         "application/octet-stream"),
@@ -95,10 +95,13 @@ public class RemotePreditServiceApi {
         // add another part within the multipart request
         String descriptionString = "hello, this is description speaking";
 
-        String spkData = "{\"uid\":\"" + Uid + "\"}";
+        String spkData = "{\"uid\":\"" + Uid + "\" ,\"spkrid\":\"" + spkId + "\"}";
         RequestBody data =
                 RequestBody.create(
                         MediaType.parse("text/plain"), spkData);
+        RequestBody filterWord =
+                RequestBody.create(
+                        MediaType.parse("text/plain"), "True");
         RequestBody description =
                 RequestBody.create(
                         okhttp3.MultipartBody.FORM, descriptionString);
