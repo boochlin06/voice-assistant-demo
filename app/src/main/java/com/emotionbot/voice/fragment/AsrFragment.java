@@ -8,6 +8,7 @@ import android.media.MediaPlayer;
 import android.media.MediaRecorder;
 import android.os.Bundle;
 import android.os.Environment;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -109,7 +110,7 @@ public class AsrFragment extends Fragment {
                 }
                 switch (action) {
                     case MotionEvent.ACTION_UP:
-                        showNormalView();
+//                        showNormalView();
                         stopRecord();
                         return false;
                     case MotionEvent.ACTION_DOWN:
@@ -131,7 +132,7 @@ public class AsrFragment extends Fragment {
     private void showRecordingView() {
         imgRecord.setImageResource(R.drawable.ic_record_pressed);
         imgMic.setImageResource(R.drawable.ic_recording_background);
-        txtRecordHint.setText(R.string.asr_record_hint_reocording);
+        txtRecordHint.setText(R.string.recording);
         waveView.setVisibility(View.VISIBLE);
         progressLoading.setVisibility(View.GONE);
         progressLoading.setIndeterminate(false);
@@ -153,6 +154,7 @@ public class AsrFragment extends Fragment {
     private void showNormalView() {
         imgRecord.setImageResource(R.drawable.ic_record_normal);
         imgMic.setImageResource(R.drawable.ic_mic_background);
+        txtRecordHint.setVisibility(View.VISIBLE);
         txtRecordHint.setText(R.string.asr_record_hint_start);
         waveView.setVisibility(View.GONE);
         progressLoading.setVisibility(View.GONE);
@@ -426,10 +428,15 @@ public class AsrFragment extends Fragment {
             imgRecord.postDelayed(new Runnable() {
                 @Override
                 public void run() {
-                    showNormalView();
                     showResultView();
                 }
             }, 100);
+            imgRecord.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    showNormalView();
+                }
+            }, 1000);
         }
 
         @Override
@@ -461,9 +468,9 @@ public class AsrFragment extends Fragment {
             String prediction = result.getString("spkrid");
             Log.d(TAG, "spkrid:" + prediction);
             if (prediction.equals("unkown")) {
-                return String.format(getString(R.string.asr_atuh_not_registered), predictionNumber);
-            } else if (prediction.equals("Not registered")) {
                 return getString(R.string.asr_atuh_unknow);
+            } else if (prediction.equals("Not registered")) {
+                return String.format(getString(R.string.asr_atuh_not_registered));
             } else {
                 return String.format(getString(R.string.asr_atuh_result_success), prediction);
             }

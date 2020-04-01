@@ -4,13 +4,13 @@
     <string name="title_home">Prediction</string>
     <string name="title_tts">TTS</string>
     <string name="title_asr">ASR</string>
-    <string name="asr_record_hint_start">直接點按錄音識別你聲音的情緒，性別，文字</string>
+    <string name="asr_record_hint_start">這是為富邦產險訂做的聲紋辨識應用。請您先按下註冊來輸入您的聲音，如果已經註冊過了，直接按紅色按鈕說話，就能驗證您的聲音。</string>
+    <string name="asr_record_hint_reocording">按下紅色鍵後，請說出以下內容，時間超過五秒，我的分機號是XXXXX，請幫我辨識，說完鬆手。</string>
     <string name="asr_record_hint_stop">放手結束錄音識別</string>
     <string name="asr_record_recognizing">識別中</string>
     <string name="asr_register">註冊</string>
     <string name="asr_register_hint">註冊聲音讓機器人知道你是誰</string>
-    <string name="asr_record_result_intro">竹間智能科技是由前微軟亞洲互聯網工程院副院長簡仁賢先生所創辦</string>
-    <string name="asr_record_hint_reocording">按下紅色鍵後請說：我的分機號是8XXXX，說完鬆手。</string>
+    <string name="asr_record_result_intro">我是快樂旅平卡的用戶，我想要投保，明天去東京，坐飛機，在那裡玩5天，跟女朋友一起去，請幫我推薦合適的方案。</string>
     <string name="asr_record_result_male">男生</string>
     <string name="asr_record_result_female">女生</string>
     <string name="asr_record_result_unknown">陌生人</string>
@@ -18,20 +18,21 @@
     <string name="asr_record_result_unknown_hint">註冊聲音可以讓機器人知道你是誰唷</string>
     <string name="asr_atuh_recorder_hint">輸入驗證代號</string>
     <string name="asr_atuh_result_success">歡迎 [%1$s] ，您好。</string>
-    <string name="asr_atuh_unknow">抱歉沒有聽清楚，您可以再說一次您的身份嗎？</string>
-    <string name="asr_atuh_not_registered">我想您應該不是 [%1$s]， 您可以告訴我真實身份？</string>
+    <string name="asr_atuh_unknow">我想您應該還沒註冊，或是忘記說分機號碼，請再試一次。</string>
+    <string name="asr_atuh_not_registered">您說的分機號碼還未註冊，請再試一次</string>
+    <string name="recording">錄音中</string>
 
     <string name="register_start_hint">註冊聲音可以讓機器預測你是誰</string>
     <string name="register_back_list">返回註冊頁面</string>
     <string name="register_voice_title">註冊聲音</string>
     <string name="register_start">開始</string>
     <string name="register_speaker_list">註冊名單</string>
-    <string name="register_follow_sentence">請跟著文字說一遍\n按下開始錄音，放手結束錄音</string>
+    <string name="register_follow_sentence">請跟著文字說一遍，或是自由發揮，需要至少說10秒鐘的話才有效。\n按下開始錄音，放手結束錄音。</string>
 
     <string name="register_prediction">辨識中...</string>
     <string name="register_record_retry">請再試一次</string>
-    <string name="register_record_complete_enter_name">錄音完成，請輸入膩稱</string>
-    <string name="register_record_complete_empty_name">名子不可以為空白</string>
+    <string name="register_record_complete_enter_name">錄音完成，請輸入您的分機號作為身份識別，比如85714。</string>
+    <string name="register_record_complete_empty_name">代號不可以為空白</string>
     <string name="register_record_wave_length_not_enough">聲音長度不足</string>
     <string name="register_submit">送出</string>
     <string name="register_success">註冊成功</string>

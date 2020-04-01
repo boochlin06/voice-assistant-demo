@@ -1,15 +1,19 @@
 package com.emotionbot.voice.activity;
 
+import android.app.Activity;
 import android.media.AudioFormat;
 import android.media.MediaPlayer;
 import android.media.MediaRecorder;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
+import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -97,6 +101,18 @@ public class RegisterActivity extends AppCompatActivity {
                 return false;
             }
         });
+        edtName.setOnKeyListener(new View.OnKeyListener() {
+            @Override
+            public boolean onKey(View v, int keyCode, KeyEvent event) {
+                if ((event.getAction() == KeyEvent.ACTION_DOWN) &&
+                        (keyCode == KeyEvent.KEYCODE_ENTER)) {
+                    registerVoice();
+                    return true;
+                }
+                return false;
+            }
+        });
+        edtName.setInputType(InputType.TYPE_CLASS_NUMBER);
         showRecordStartView();
     }
 
@@ -178,22 +194,34 @@ public class RegisterActivity extends AppCompatActivity {
     public void OnClick(View view) {
         int id = view.getId();
         if (id == R.id.btnRecordSubmit) {
-            if (!Utility.isNetworkConnect(getApplicationContext())) {
-                Toast.makeText(getApplicationContext(), R.string.no_network, Toast.LENGTH_LONG).show();
-                return;
-            }
-            progressLoading.setVisibility(View.VISIBLE);
-            progressLoading.setIndeterminate(true);
-            edtName.setVisibility(View.GONE);
-            btnRecordSubmit.setVisibility(View.GONE);
-            txtHint.setVisibility(View.GONE);
             registerVoice();
         } else if (id == R.id.btnResultBack || id == R.id.btnBack) {
             finish();
         }
     }
 
+    public static void hideKeyboard(Activity activity) {
+        InputMethodManager imm = (InputMethodManager) activity.getSystemService(Activity.INPUT_METHOD_SERVICE);
+        //Find the currently focused view, so we can grab the correct window token from it.
+        View view = activity.getCurrentFocus();
+        //If no view currently has focus, create a new one, just so we can grab a window token from it
+        if (view == null) {
+            view = new View(activity);
+        }
+        imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+    }
+
     private void registerVoice() {
+        if (!Utility.isNetworkConnect(getApplicationContext())) {
+            Toast.makeText(getApplicationContext(), R.string.no_network, Toast.LENGTH_LONG).show();
+            return;
+        }
+        hideKeyboard(this);
+        progressLoading.setVisibility(View.VISIBLE);
+        progressLoading.setIndeterminate(true);
+        edtName.setVisibility(View.GONE);
+        btnRecordSubmit.setVisibility(View.GONE);
+        txtHint.setVisibility(View.GONE);
         if (TextUtils.isEmpty(edtName.getText())) {
             Toast.makeText(this, R.string.register_record_complete_empty_name, Toast.LENGTH_LONG).show();
             return;
